@@ -1,0 +1,15 @@
+.venv/
+.uv-cache/
+.python/
+.npm-cache/
+.wheelhouse/
+*.tsbuildinfo
+reports/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+data/
+frontend/node_modules/
+frontend/dist/
+*.egg-info/

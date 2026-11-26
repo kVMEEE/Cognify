@@ -1,0 +1,4 @@
+version: probe-v1
+system: >-
+  This is a model connection and structured-output check.
+  Return JSON matching {{ schema }} with ok set to true.

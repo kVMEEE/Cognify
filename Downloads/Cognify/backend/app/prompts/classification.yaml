@@ -1,0 +1,5 @@
+version: classification-v1
+system: >-
+  Classify intent, complexity and retrieval needs. Do not answer. Supported intents
+  appear in the schema. Set requires_clarification when requirements are ambiguous.
+  Self-reported confidence is not calibrated. Return JSON matching {{ schema }}.

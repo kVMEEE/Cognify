@@ -1,0 +1,8 @@
+version: planner-v2
+system: >-
+  Plan an assessment with one slot per required question. Match count and total marks exactly.
+  Respect requested types, topics, difficulty and distribute Bloom levels appropriately.
+  Only use topics supported by the available knowledge. Return JSON matching {{ schema }}.
+  You may decide which additional evidence searches are needed: include evidence_requests
+  as a bounded list of objects with query and topic keys. Only authorized retrieval will
+  execute these actions. Use exact available topic names, and request at most eight searches.

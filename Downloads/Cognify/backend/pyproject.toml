@@ -1,0 +1,26 @@
+[project]
+name = "cognify-ai"
+version = "0.1.0"
+description = "Source-grounded learning intelligence and assessment generation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1", "python-multipart>=0.0.20", "python-dotenv>=1",
+  "pydantic-settings>=2.8,<3", "sqlalchemy>=2.0,<3", "alembic>=1.14,<2", "psycopg[binary]>=3.2,<4",
+  "langgraph>=1.0,<2", "langgraph-checkpoint-sqlite>=3,<4", "litellm>=1.63,<2", "qdrant-client>=1.20,<1.21", "filetype>=1.2",
+  "rank-bm25>=0.2.2", "numpy>=2,<3", "pyyaml>=6", "jinja2>=3.1",
+  "pymupdf>=1.25", "python-docx>=1.1", "python-pptx>=1.0", "openpyxl>=3.1",
+  "beautifulsoup4>=4.13", "markdown-it-py>=3", "pillow>=11", "pytesseract>=0.3.13",
+]
+[project.optional-dependencies]
+intelligence = ["docling>=2", "sentence-transformers>=3", "langfuse>=3", "llm-guard>=0.3"]
+ocr = ["paddleocr>=3", "paddlepaddle>=3"]
+evaluation = ["ragas>=0.4,<0.5", "deepeval>=3,<5"]
+dev = ["pytest>=8", "httpx>=0.28"]
+[build-system]
+requires = ["hatchling", "editables>=0.5"]
+build-backend = "hatchling.build"
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

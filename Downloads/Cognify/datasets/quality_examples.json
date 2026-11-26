@@ -1,0 +1,4 @@
+[
+  {"query":"What does DNS TTL control?","answer":"TTL controls how long a DNS record may remain cached.","contexts":["Time To Live (TTL) specifies how long a DNS record may remain cached."]},
+  {"query":"Does UDP guarantee delivery?","answer":"UDP guarantees ordered delivery.","contexts":["UDP does not guarantee delivery, ordering or duplicate protection."]}
+]

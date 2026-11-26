@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cognify
+      POSTGRES_USER: cognify
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cognify-local}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    ports: [127.0.0.1:55432:5432]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U cognify]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  qdrant:
+    image: qdrant/qdrant:v1.20.2
+    volumes: [qdrant_data:/qdrant/storage]
+    ports: [127.0.0.1:16333:6333]
+  backend:
+    build:
+      context: ./backend
+      args:
+        INTELLIGENCE: ${INTELLIGENCE:-true}
+    environment:
+      DATABASE_URL: postgresql+psycopg://cognify:${POSTGRES_PASSWORD:-cognify-local}@postgres:5432/cognify
+      QDRANT_URL: http://qdrant:6333
+      API_KEY: ${API_KEY:-local-development-key}
+      OFFLINE_MODE: ${OFFLINE_MODE:-false}
+      USE_DOCLING: ${USE_DOCLING:-true}
+      OCR_ENGINE: ${OCR_ENGINE:-tesseract}
+      VISION_MODEL: ${VISION_MODEL:-}
+      USE_LLM_GUARD: ${USE_LLM_GUARD:-false}
+      USE_NEURAL_RETRIEVAL: ${USE_NEURAL_RETRIEVAL:-true}
+      MODEL_CLASSIFIER: ${MODEL_CLASSIFIER:-gemini/gemini-3.5-flash-lite}
+      MODEL_EFFICIENT: ${MODEL_EFFICIENT:-gemini/gemini-3.5-flash-lite}
+      MODEL_ADVANCED: ${MODEL_ADVANCED:-gemini/gemini-3.8-flash}
+      OLLAMA_API_BASE: ${OLLAMA_API_BASE:-http://host.docker.internal:11434}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LANGFUSE_ENABLED: ${LANGFUSE_ENABLED:-false}
+      LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+    volumes: [documents:/app/data]
+    ports: [127.0.0.1:8000:8000]
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_started}
+  frontend:
+    build: ./frontend
+    ports: [127.0.0.1:5173:80]
+    depends_on: [backend]
+volumes:
+  postgres_data:
+  qdrant_data:
+  documents:
